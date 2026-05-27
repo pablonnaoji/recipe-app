@@ -13,5 +13,23 @@ def simple_recipe():
 
 
 @pytest.fixture
-def recipe_book():
+def another_recipe():
+    return Recipe(
+        name="Tomato Soup",
+        ingredients=["4 tomatoes", "1 onion", "500ml stock", "salt", "pepper"],
+        instructions=["Chop vegetables", "Simmer in stock for 20 minutes", "Blend until smooth"],
+        servings=4,
+    )
+
+
+@pytest.fixture
+def recipe_book(simple_recipe, another_recipe):
+    book = RecipeBook()
+    book.add(simple_recipe)
+    book.add(another_recipe)
+    return book
+
+
+@pytest.fixture
+def empty_book():
     return RecipeBook()
